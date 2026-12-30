@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 177 52" width="177" height="52" role="img">
+<defs>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="3" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="1.6" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+    <rect width="4" height="2" fill="#000" opacity="0.22"/>
+  </pattern></defs>
+  <style>
+    @keyframes fall { to { transform: translate(-60px, 480px); } }
+    @keyframes blink { 0%,60% { opacity: 1 } 61%,100% { opacity: .1 } }
+    @keyframes flick { 0%,92%,100% { opacity: .9 } 93% { opacity: .1 } 95% { opacity: .8 } 97% { opacity: .05 } }
+    @keyframes glitch { 0%,88%,100% { transform: translate(0,0) } 89% { transform: translate(-3px,1px) } 91% { transform: translate(3px,-1px) } 93% { transform: translate(-1px,0) } }
+    @keyframes neon { 0%,18%,22%,25%,53%,57%,100% { opacity: 1 } 20%,24%,55% { opacity: .35 } }
+    @keyframes type { from { width: 0 } }
+    @keyframes caret { 50% { opacity: 0 } }
+    @keyframes sweep { 0% { transform: translateY(-10px) } 100% { transform: translateY(var(--h, 300px)) } }
+    @keyframes spin { to { transform: rotate(360deg) } }
+    @keyframes pulse { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+    @keyframes drift { from { transform: translateX(-260px) } to { transform: translateX(1460px) } }
+    .blink { animation: blink 1.6s steps(1) infinite }
+    .flick { animation: flick 5s infinite }
+    .glitch { animation: glitch 4s infinite }
+    .neon { animation: neon 6s infinite }
+    .pulse { animation: pulse 2.4s ease-in-out infinite }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+  </style>
+<path d="M1 1 H163 L176 14 V51 H14 L1 38 Z" fill="#05010d"/>
+  <path d="M1 1 H163 L176 14 V51 H14 L1 38 Z" fill="#ffb000" fill-opacity=".08" stroke="#ffb000" stroke-width="2" filter="url(#softglow)"/>
+  <text x="88.5" y="32" text-anchor="middle" font-family="'SFMono-Regular', 'Menlo', 'Consolas', 'Courier New', monospace" font-weight="700" font-size="16" letter-spacing="3" fill="#ffb000" filter="url(#softglow)" class="neon">ANGELLIST</text>
+</svg>
